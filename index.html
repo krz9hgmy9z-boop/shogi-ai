@@ -16,12 +16,12 @@ button,.field{font:inherit;border-radius:11px}button{border:1px solid #586a78;ba
 textarea{resize:vertical}.boardwrap{max-width:520px;margin:12px auto}.board{display:grid;grid-template-columns:repeat(9,1fr);border:3px solid #956b39;background:#dfb879;aspect-ratio:1}.sq{border:1px solid #9b7548;background:#e6c48d;color:#21180e;display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(18px,5.4vw,31px);font-weight:800;padding:0;min-width:0;border-radius:0}.sq:nth-child(even){background:#dbb47b}.piece{display:inline-block;line-height:1}.gote{transform:rotate(180deg)}.hands{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}.hand{background:#101a23;border:1px solid var(--line);padding:8px;border-radius:9px;min-height:38px;flex:1}.moves{max-height:220px;overflow:auto}.move{padding:8px;border-bottom:1px solid #293944;font-size:13px}.move.current{background:#3b3322;color:#ffe0a0}.hidden{display:none!important}.nav{position:fixed;bottom:0;left:0;right:0;background:#101820ed;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.navin{width:min(760px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.nav button{background:none;border:0;color:#b6c1ca;font-size:12px}.nav button.active{color:var(--gold)}
 </style></head>
 <body><main>
-<header class="top">♟ SHOGI AI <small>PERSONAL SHOGI ANALYSIS · VER.2.0</small></header>
+<header class="top">♟ SHOGI AI <small>PERSONAL SHOGI ANALYSIS · VER.2.1</small></header>
 <section id="importPanel" class="panel">
 <h3>棋譜読み込み</h3><p class="muted">将棋ウォーズのKIF棋譜を貼り付けると、盤面に再現して一手ずつ確認できます。</p>
 <textarea id="kif" class="field" rows="8" placeholder="将棋ウォーズの棋譜をここに貼り付け"></textarea>
 <div class="row" style="margin-top:9px"><button id="sampleBtn">今回の対局を読み込む</button><button id="loadBtn" class="primary">棋譜を再現</button></div>
-<div id="msg" class="muted" aria-live="polite" style="margin-top:8px">KIF形式に対応。AIエンジン解析は次段階で搭載します。</div>
+<div id="msg" class="muted" aria-live="polite" style="margin-top:8px">KIF形式に対応。棋譜の手数・手番チェックを改善しました。AIエンジン解析は次段階で搭載します。</div>
 </section>
 <section class="panel">
 <div class="row" style="justify-content:space-between"><strong id="turnLabel">棋譜を読み込んでください</strong><span id="plyLabel" class="muted">0手目</span></div>
@@ -119,15 +119,30 @@ function initial(){let b=Array(81).fill(null);const put=(f,r,p,side)=>b[(r-1)*9+
 const back=['L','N','S','G','K','G','S','N','L'];for(let f=1;f<=9;f++){put(f,1,back[9-f],-1);put(f,3,'P',-1);put(f,7,'P',1);put(f,9,back[9-f],1)}
 put(8,2,'R',-1);put(2,2,'B',-1);put(8,8,'B',1);put(2,8,'R',1);return {b,h:{1:{},'-1':{}},turn:1}}
 function clone(s){return {b:s.b.map(x=>x?{...x}:null),h:{1:{...s.h[1]},'-1':{...s.h[-1]}},turn:s.turn}}
-function parseMoves(raw){let out=[];for(const line of raw.split(/\r?\n/)){let m=line.match(/^\s*(\d+)\s+(.+)$/);if(!m)continue;let body=m[2].trim().split(/\s+\(/)[0].trim();if(/投了|中断|千日手|持将棋|詰み/.test(body))continue;
-let dest=body.match(/([１２３４５６７８９1-9])([一二三四五六七八九])/);let pieceMatch=body.match(/(成香|成桂|成銀|成歩|と|杏|圭|全|馬|龍|竜|歩|香|桂|銀|金|角|飛|玉|王)/);if(!dest||!pieceMatch)continue;
-let f=kanjiFile[dest[1]],r=kanjiRank[dest[2]],piece=names[pieceMatch[1]];if(!piece)continue;
-let normalizedLine=m[2].replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[（]/g,'(').replace(/[）]/g,')');
-let src=normalizedLine.match(/\(\s*([1-9])\s*([1-9])\s*\)/),drop=/打/.test(body),promote=/成/.test(body)&&!/^成/.test(pieceMatch[1]);let from=src?{f:+src[1],r:+src[2]}:null;
-if(!drop&&!from)throw Error(m[1]+'手目：移動元を読み取れません（'+m[2].trim()+'）');
-out.push({n:+m[1],f,r,piece,from,drop,promote,raw:body});
-}return out}
+function parseMoves(raw){
+ const out=[]; let expected=1;
+ for(const line of raw.split(/\r?\n/)){
+  const m=line.match(/^\s*([0-9０-９]+)\s+(.+)$/); if(!m) continue;
+  const number=Number(m[1].replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)));
+  let body=m[2].trim().split(/\s+\(/)[0].trim();
+  if(/投了|中断|千日手|持将棋|詰み/.test(body)) continue;
+  if(number!==expected) throw Error('棋譜の手数が'+expected+'手目の次に'+number+'手目となっています。棋譜の抜けや表記を確認してください');
+  const dest=body.match(/([１２３４５６７８９1-9])([一二三四五六七八九])/);
+  const pieceMatch=body.match(/(成香|成桂|成銀|成歩|と|杏|圭|全|馬|龍|竜|歩|香|桂|銀|金|角|飛|玉|王)/);
+  if(!dest||!pieceMatch) throw Error(number+'手目を読み取れません：'+body);
+  const f=kanjiFile[dest[1]],r=kanjiRank[dest[2]],piece=names[pieceMatch[1]];
+  if(!piece) throw Error(number+'手目の駒を判別できません：'+body);
+  const normalizedLine=m[2].replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[（]/g,'(').replace(/[）]/g,')');
+  const src=normalizedLine.match(/\(\s*([1-9])\s*([1-9])\s*\)/),drop=/打/.test(body),promote=/成/.test(body)&&!/^成/.test(pieceMatch[1]);
+  const from=src?{f:+src[1],r:+src[2]}:null;
+  if(!drop&&!from) throw Error(number+'手目：移動元を読み取れません（'+body+'）');
+  out.push({n:number,f,r,piece,from,drop,promote,raw:body}); expected++;
+ }
+ return out;
+}
 function applyMove(s,m){let n=clone(s),idx=(m.r-1)*9+(9-m.f),moving;
+ // KIFの手数を基準に手番を同期し、途中のパースずれを防ぐ
+ n.turn=(m.n%2===1)?1:-1;
 if(m.drop){let base=m.piece.replace(/^\+/,'');let count=n.h[s.turn][base]||0;if(!count)throw Error(m.n+'手目：持ち駒に'+glyph[base]+'がありません');n.h[s.turn][base]=count-1;moving={p:base,side:s.turn}}
 else{if(!m.from)throw Error(m.n+'手目：移動元座標がありません');let fi=(m.from.r-1)*9+(9-m.from.f);moving=n.b[fi];if(!moving)throw Error(m.n+'手目：移動元に駒がありません');if(moving.side!==s.turn)throw Error(m.n+'手目：手番と駒の持ち主が一致しません');n.b[fi]=null;let captured=n.b[idx];if(captured){let base=captured.p.replace(/^\+/,'' );if(base!=='K')n.h[s.turn][base]=(n.h[s.turn][base]||0)+1}}
 if(m.promote)moving.p='+'+moving.p.replace(/^\+/,'');else if(m.piece.startsWith('+'))moving.p=m.piece;
