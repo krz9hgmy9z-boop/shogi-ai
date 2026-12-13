@@ -1,36 +1,144 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101820"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SHOGI AI"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg"><title>SHOGI AI</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SHOGI AI">
+<title>SHOGI AI Ver.2.0</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1117;--panel:#141e28;--panel2:#1b2935;--line:#2b3b49;--text:#f3f6f8;--muted:#9eacb8;--gold:#e6bd69;--green:#8bd5a5;--red:#f08b86}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#172430,#0b1117 45%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;min-height:100vh;padding-bottom:calc(78px + env(safe-area-inset-bottom))}button,textarea,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px 24px}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 20px}.brand{font-weight:900;letter-spacing:.12em;font-size:21px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.2em;margin-top:3px}.pill{font-size:10px;border:1px solid #536675;border-radius:99px;padding:6px 9px;color:#c5d2dc}.hero{background:radial-gradient(circle at 85% 15%,#3e5260,#1a2a35 48%,#17222b);border:1px solid #3b4c58;border-radius:22px;padding:22px;position:relative;overflow:hidden}.hero:after{content:'王';position:absolute;right:18px;bottom:-36px;font-size:150px;color:#ffffff0b;font-weight:900}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.18em;font-weight:800}.hero h1{font-size:27px;line-height:1.3;margin:9px 0}.hero p{color:#c1ccd4;font-size:13px;line-height:1.7;max-width:290px}.primary{border:0;background:var(--gold);color:#17212a;font-weight:800;border-radius:12px;padding:13px 17px}.secondary{border:1px solid #526372;background:#1b2935;color:#f3f6f8;border-radius:12px;padding:11px 14px}.section-title{font-size:15px;margin:23px 2px 11px;font-weight:800}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile,.panel{background:linear-gradient(145deg,#192631,#131d26);border:1px solid var(--line);border-radius:16px;padding:15px}.tile{min-height:108px;text-align:left;color:var(--text)}.tile .ico{font-size:23px}.tile strong{display:block;margin-top:10px;font-size:14px}.tile span{color:var(--muted);font-size:11px;display:block;margin-top:4px}.panel{margin-top:12px}.muted{color:var(--muted);font-size:12px;line-height:1.65}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.view{display:none}.view.active{display:block}.field{width:100%;background:#0c141b;border:1px solid #354653;border-radius:12px;padding:13px;color:var(--text);min-height:48px}.field:focus{outline:2px solid #b58f4b}.moves{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}.move{display:grid;grid-template-columns:42px 1fr 1fr;padding:9px 12px;border-bottom:1px solid #263642;font-size:13px}.move:last-child{border:0}.board-wrap{max-width:420px;margin:14px auto}.board{display:grid;grid-template-columns:repeat(9,1fr);border:3px solid #9c7542;border-radius:4px;overflow:hidden;aspect-ratio:1;background:#d6ad70}.sq{aspect-ratio:1;border:1px solid #9a7548;background:#e2bd82;color:#22180d;display:flex;align-items:center;justify-content:center;font-size:clamp(17px,5.1vw,29px);font-weight:800;position:relative;padding:0}.sq:nth-child(odd){background:#d8b176}.piece{display:inline-block;transform:scaleY(1.08);text-shadow:0 1px 0 #fff7}.piece.gote{transform:rotate(180deg) scaleY(1.08)}.bottomnav{position:fixed;bottom:0;left:0;right:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#101820ed;backdrop-filter:blur(16px);border-top:1px solid #2b3b49;display:flex;justify-content:center;z-index:5}.navinner{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.navbtn{background:none;border:0;color:#91a0ac;padding:6px 2px;font-size:10px}.navbtn b{display:block;font-size:19px;margin-bottom:3px}.navbtn.active{color:var(--gold)}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#2b281f;border-radius:7px;color:#e9d8b3;font-size:11px;line-height:1.6}.stat{font-size:23px;font-weight:800}.hidden{display:none!important}.filelabel{display:inline-flex;align-items:center;justify-content:center}.tag{font-size:10px;padding:4px 7px;border-radius:6px;background:#243b32;color:var(--green)}
+:root{color-scheme:dark;--bg:#0b1117;--panel:#15212b;--line:#344653;--text:#f4f6f8;--muted:#a7b4bf;--gold:#e6bd69;--green:#8bd5a5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#172430,#0b1117 48%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;padding-bottom:85px}
+main{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 14px 24px}.top{padding:18px 2px;font-weight:900;letter-spacing:.1em;font-size:21px}.top small{display:block;color:var(--muted);font-size:9px;letter-spacing:.2em}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}.muted{color:var(--muted);font-size:12px;line-height:1.6}
+button,.field{font:inherit;border-radius:11px}button{border:1px solid #586a78;background:#243542;color:var(--text);padding:11px 13px;font-weight:700}button.primary{background:var(--gold);color:#17212a;border:0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.field{width:100%;background:#0b141c;border:1px solid var(--line);color:var(--text);padding:12px;min-height:46px}
+textarea{resize:vertical}.boardwrap{max-width:520px;margin:12px auto}.board{display:grid;grid-template-columns:repeat(9,1fr);border:3px solid #956b39;background:#dfb879;aspect-ratio:1}.sq{border:1px solid #9b7548;background:#e6c48d;color:#21180e;display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(18px,5.4vw,31px);font-weight:800;padding:0;min-width:0;border-radius:0}.sq:nth-child(even){background:#dbb47b}.piece{display:inline-block;line-height:1}.gote{transform:rotate(180deg)}.hands{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}.hand{background:#101a23;border:1px solid var(--line);padding:8px;border-radius:9px;min-height:38px;flex:1}.moves{max-height:220px;overflow:auto}.move{padding:8px;border-bottom:1px solid #293944;font-size:13px}.move.current{background:#3b3322;color:#ffe0a0}.hidden{display:none!important}.nav{position:fixed;bottom:0;left:0;right:0;background:#101820ed;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.navin{width:min(760px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.nav button{background:none;border:0;color:#b6c1ca;font-size:12px}.nav button.active{color:var(--gold)}
 </style></head>
-<body><main class="app">
-<header class="top"><div class="brand">♟ SHOGI AI<small>PERSONAL SHOGI ANALYSIS</small></div><span class="pill">PRIVATE EDITION · v1.0</span></header>
-<section id="home" class="view active">
- <div class="hero"><div class="eyebrow">YOUR PERSONAL SHOGI LAB</div><h1>一局を、<br>次の一勝につなげる。</h1><p>棋譜を取り込み、局面を振り返り、AI解析へ。自分専用の将棋研究環境。</p><button class="primary" onclick="show('import')">棋譜を読み込む　→</button></div>
- <h2 class="section-title">メニュー</h2><div class="grid">
- <button class="tile" onclick="show('import')"><div class="ico">📥</div><strong>棋譜読み込み</strong><span>KIF・KI2・SFENテキスト</span></button>
- <button class="tile" onclick="show('analysis')"><div class="ico">🧠</div><strong>AI解析</strong><span>評価値・最善手・読み筋</span></button>
- <button class="tile" onclick="show('games')"><div class="ico">📚</div><strong>対局一覧</strong><span>読み込んだ棋譜を管理</span></button>
- <button class="tile" onclick="show('settings')"><div class="ico">⚙️</div><strong>設定</strong><span>解析エンジン・表示設定</span></button>
- </div>
- <h2 class="section-title">最近の対局</h2><div id="recent" class="panel"><div class="muted">まだ対局がありません。まずは棋譜を読み込んでください。</div></div>
- <div class="notice" style="margin-top:14px">開発版：現在は棋譜テキストの取り込みと保存を行う基盤です。合法手判定・完全な盤面再現・将棋エンジン解析は次の開発段階で接続します。</div>
+<body><main>
+<header class="top">♟ SHOGI AI <small>PERSONAL SHOGI ANALYSIS · VER.2.0</small></header>
+<section id="importPanel" class="panel">
+<h3>棋譜読み込み</h3><p class="muted">将棋ウォーズのKIF棋譜を貼り付けると、盤面に再現して一手ずつ確認できます。</p>
+<textarea id="kif" class="field" rows="8" placeholder="将棋ウォーズの棋譜をここに貼り付け"></textarea>
+<div class="row" style="margin-top:9px"><button id="sampleBtn">今回の対局を読み込む</button><button id="loadBtn" class="primary">棋譜を再現</button></div>
+<div id="msg" class="muted" aria-live="polite" style="margin-top:8px">KIF形式に対応。AIエンジン解析は次段階で搭載します。</div>
 </section>
-<section id="import" class="view"><h2 class="section-title">棋譜読み込み</h2><div class="panel"><p class="muted">将棋ウォーズなどからコピーした棋譜テキストを貼り付けてください。KIF / KI2 / SFEN形式を受け付ける準備画面です。</p><textarea id="record" class="field" rows="11" placeholder="例：\n先手：あなた\n後手：相手\n手数----指手---------\n   1 ７六歩(77)\n   2 ３四歩(33)\n..."></textarea><div class="row" style="margin-top:10px"><label class="secondary filelabel">ファイルを選択<input id="file" type="file" accept=".kif,.ki2,.txt,.csa,.sfen" hidden></label><button class="secondary" onclick="document.getElementById('record').value=''">クリア</button></div><button class="primary" style="width:100%;margin-top:12px" onclick="importRecord()">棋譜を取り込む</button><div id="importMsg" class="muted" style="margin-top:10px" aria-live="polite"></div></div><div class="notice" style="margin-top:12px">棋譜の文字コードやサイト固有の表記によって変換処理が必要です。読み込み結果を確認しながら対応形式を拡張します。</div></section>
-<section id="games" class="view"><h2 class="section-title">対局一覧</h2><div id="gameList" class="panel"><div class="muted">保存された対局はありません。</div></div></section>
-<section id="analysis" class="view"><h2 class="section-title">AI解析</h2><div class="panel"><div class="row between"><strong id="analysisName">解析する対局を選択</strong><span class="tag">ENGINE READY SLOT</span></div><p class="muted">将棋エンジン接続後、各局面の評価値・最善手・読み筋をここに表示します。</p><div class="grid"><div class="tile"><span>現在の評価値</span><div class="stat">—</div><span>エンジン未接続</span></div><div class="tile"><span>解析済み手数</span><div class="stat">0</div><span>準備中</span></div></div><div class="notice" style="margin-top:12px">次段階ではUSIプロトコル対応エンジン（例：やねうら王）をWebAssemblyまたは別プロセスで実行する構成を追加します。</div><button class="secondary" style="width:100%;margin-top:12px" onclick="show('import')">棋譜を追加する</button></div></section>
-<section id="settings" class="view"><h2 class="section-title">設定</h2><div class="panel"><strong>解析エンジン</strong><p class="muted">エンジンはまだ接続されていません。</p><label class="muted" for="depth">目標読み深さ（将来の設定）</label><select id="depth" class="field"><option>10 ply</option><option selected>15 ply</option><option>20 ply</option><option>30 ply</option></select><p class="muted">深い解析ほど時間と端末負荷が増えます。</p><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><strong>データ</strong><p class="muted">棋譜はこのブラウザの端末内ストレージに保存します。Safariの履歴・Webサイトデータを消去すると削除される場合があります。</p><button class="secondary" onclick="exportData()">保存データを書き出す</button> <button class="secondary" onclick="clearData()">全データ削除</button></div></section>
+<section class="panel">
+<div class="row" style="justify-content:space-between"><strong id="turnLabel">棋譜を読み込んでください</strong><span id="plyLabel" class="muted">0手目</span></div>
+<div class="boardwrap"><div class="hands"><div class="hand" id="goteHand">後手の持ち駒：なし</div></div><div id="board" class="board" aria-label="将棋盤"></div><div class="hands"><div class="hand" id="senteHand">先手の持ち駒：なし</div></div></div>
+<div class="row"><button id="firstBtn">|◀ 最初</button><button id="backBtn">◀ 1手戻る</button><button id="nextBtn" class="primary">1手進む ▶</button><button id="lastBtn">最後 ▶|</button></div>
+<div class="muted" id="moveText" style="margin-top:9px">棋譜を読み込むと指し手が表示されます。</div>
+</section>
+<section class="panel"><h3>指し手一覧</h3><div id="moveList" class="moves muted">まだ棋譜がありません。</div></section>
+<section class="panel"><h3>AI解析</h3><p class="muted">現在は盤面再現・指し手再生まで対応しています。評価値・最善手・読み筋を出すには、次段階でUSI将棋エンジン（WebAssembly版など）の接続が必要です。現時点ではAI評価を表示したふりはしません。</p><div class="muted">エンジン状態：未接続</div></section>
 </main>
-<nav class="bottomnav"><div class="navinner"><button class="navbtn active" data-view="home" onclick="show('home')"><b>⌂</b>ホーム</button><button class="navbtn" data-view="import" onclick="show('import')"><b>＋</b>棋譜取込</button><button class="navbtn" data-view="games" onclick="show('games')"><b>▤</b>対局一覧</button><button class="navbtn" data-view="settings" onclick="show('settings')"><b>⚙</b>設定</button></div></nav>
+<nav class="nav"><div class="navin"><button class="active" onclick="document.getElementById('importPanel').scrollIntoView({behavior:'smooth'})">棋譜取込</button><button onclick="document.querySelector('.boardwrap').scrollIntoView({behavior:'smooth'})">将棋盤</button><button onclick="document.getElementById('moveList').scrollIntoView({behavior:'smooth'})">指し手一覧</button></div></nav>
 <script>
-const KEY='shogi-ai-games-v1';let games=load();function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}function save(){localStorage.setItem(KEY,JSON.stringify(games));render()}
-function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='games')render()}
-document.getElementById('file').addEventListener('change',async e=>{const f=e.target.files[0];if(f){document.getElementById('record').value=await f.text();document.getElementById('importMsg').textContent=f.name+' を読み込みました。内容を確認して取り込んでください。'}});
-function detect(text){if(/\[SFEN\]|sfen\s/i.test(text))return 'SFEN';if(/\*{1,2}|\+\w|\-\w/.test(text)&&/\d{4}[A-Z]/.test(text))return 'CSA';if(/手数|先手：|後手：|指手/.test(text))return 'KIF';if(/[▲△]/.test(text))return 'KI2';return 'テキスト'}
-function importRecord(){const raw=document.getElementById('record').value.trim(),msg=document.getElementById('importMsg');if(!raw){msg.textContent='棋譜テキストを貼り付けるか、ファイルを選択してください。';return}const type=detect(raw);const title=(raw.match(/先手[：:]\s*(.+)/)||[])[1]||'棋譜 '+new Date().toLocaleString('ja-JP');const item={id:Date.now(),title:title.slice(0,45),type,raw,created:new Date().toISOString(),moves:(raw.match(/^\s*\d+\s+/gm)||[]).length};games.unshift(item);save();msg.textContent=type+'形式として受け付け、端末内に保存しました。現在は原文保存段階で、合法手再生への変換は次の実装項目です。';document.getElementById('record').value='';}
-function render(){const recent=document.getElementById('recent'),list=document.getElementById('gameList');const card=g=>`<div class="row between"><div><strong>${esc(g.title)}</strong><div class="muted">${esc(g.type)} · ${new Date(g.created).toLocaleDateString('ja-JP')} · ${g.moves||'—'}手候補</div></div><button class="secondary" onclick="openGame(${g.id})">詳細</button></div>`;recent.innerHTML=games.length?card(games[0]):'<div class="muted">まだ対局がありません。まずは棋譜を読み込んでください。</div>';list.innerHTML=games.length?games.map(g=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)">${card(g)}<button class="secondary" style="margin-top:8px" onclick="removeGame(${g.id})">削除</button></div>`).join(''):'<div class="muted">保存された対局はありません。</div>'}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function openGame(id){const g=games.find(x=>x.id===id);if(!g)return;document.getElementById('analysisName').textContent=g.title;show('analysis')}function removeGame(id){games=games.filter(g=>g.id!==id);save()}function exportData(){const blob=new Blob([JSON.stringify(games,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shogi-ai-games.json';a.click();URL.revokeObjectURL(a.href)}function clearData(){if(confirm('保存した棋譜をすべて削除しますか？')){games=[];save()}}
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
+const SAMPLE = `開始日時：2026/12/14 01:11:10
+終了日時：2026/12/14 01:22:21
+場所：将棋ウォーズ
+持ち時間：10分切れ負け
+手合割：平手
+先手：hatashin
+後手：seuth
+手数----指手---------
+1 ７六歩(77)
+2 ３四歩(33)
+3 ６八玉(59)
+4 ４四歩(43)
+5 ４八銀(39)
+6 ４二飛(82)
+7 ４六歩(47)
+8 ６二玉(51)
+9 ４七銀(48)
+10 ３三角(22)
+11 ５六銀(47)
+12 ７二銀(71)
+13 １六歩(17)
+14 ７一玉(62)
+15 ４八飛(28)
+16 ３二銀(31)
+17 ７八玉(68)
+18 ８二玉(71)
+19 ６八銀(79)
+20 ９四歩(93)
+21 ９六歩(97)
+22 １二香(11)
+23 ７九金(69)
+24 ４三銀(32)
+25 ５九金(49)
+26 ５四銀(43)
+27 ３六歩(37)
+28 ５二金(41)
+29 ３七桂(29)
+30 １四歩(13)
+31 ７七角(88)
+32 ８四歩(83)
+33 ６六角(77)
+34 ８三銀(72)
+35 ４五歩(46)
+36 ４五歩(44)
+37 ４五銀(56)
+38 ４五銀(54)
+39 ４五桂(37)
+40 ６六角(33)
+41 ６六歩(67)
+42 ４四歩打
+43 ３一角打
+44 ３二飛(42)
+45 ５三角成(31)
+46 ５三金(52)
+47 ５三桂成(45)
+48 ７二金(61)
+49 ４四飛(48)
+50 ３七角打
+51 ４一飛成(44)
+52 ２二飛(32)
+53 ４二歩打
+54 ７一銀打
+55 ６一銀打
+56 １九角成(37)
+57 ７二銀成(61)
+58 ７二銀(83)
+59 ６二金打
+60 ６二銀(71)
+61 ６二成桂(53)
+62 ７四歩(73)
+63 ７一龍(41)
+64 ８三玉(82)
+65 ７二龍(71)
+66 ９三玉(83)
+67 ８三金打
+68 投了`;
+const kanjiRank={'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+const kanjiFile={'１':1,'２':2,'３':3,'４':4,'５':5,'６':6,'７':7,'８':8,'９':9,'1':1,'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9};
+const names={'歩':'P','香':'L','桂':'N','銀':'S','金':'G','角':'B','飛':'R','玉':'K','王':'K','と':'+P','杏':'+L','圭':'+N','全':'+S','馬':'+B','龍':'+R','竜':'+R'};
+const glyph={'P':'歩','L':'香','N':'桂','S':'銀','G':'金','B':'角','R':'飛','K':'玉','+P':'と','+L':'杏','+N':'圭','+S':'全','+B':'馬','+R':'龍'};
+const handOrder=['R','B','G','S','N','L','P'];
+function initial(){let b=Array(81).fill(null);const put=(f,r,p,side)=>b[(r-1)*9+(9-f)]={p,side};
+const back=['L','N','S','G','K','G','S','N','L'];for(let f=1;f<=9;f++){put(f,1,back[9-f],-1);put(f,3,'P',-1);put(f,7,'P',1);put(f,9,back[9-f],1)}
+put(8,2,'R',-1);put(2,2,'B',-1);put(8,8,'B',1);put(2,8,'R',1);return {b,h:{1:{},'-1':{}},turn:1}}
+function clone(s){return {b:s.b.map(x=>x?{...x}:null),h:{1:{...s.h[1]},'-1':{...s.h[-1]}},turn:s.turn}}
+function parseMoves(raw){let out=[];for(const line of raw.split(/\r?\n/)){let m=line.match(/^\s*(\d+)\s+(.+?)\s*(?:\(|$)/);if(!m)continue;let body=m[2].trim();if(/投了|中断|千日手|持将棋|詰み/.test(body))continue;
+let dest=body.match(/([１２３４５６７８９1-9])([一二三四五六七八九])/);let pieceMatch=body.match(/(成香|成桂|成銀|成歩|と|杏|圭|全|馬|龍|竜|歩|香|桂|銀|金|角|飛|玉|王)/);if(!dest||!pieceMatch)continue;
+let f=kanjiFile[dest[1]],r=kanjiRank[dest[2]],piece=names[pieceMatch[1]];if(!piece)continue;
+let src=body.match(/\(([1-9])([1-9])\)/),drop=/打/.test(body),promote=/成/.test(body)&&!/^成/.test(pieceMatch[1]);let from=src?{f:+src[1],r:+src[2]}:null;
+out.push({n:+m[1],f,r,piece,from,drop,promote,raw:body});
+}return out}
+function applyMove(s,m){let n=clone(s),idx=(m.r-1)*9+(9-m.f),moving;
+if(m.drop){let base=m.piece.replace(/^\+/,'');let count=n.h[s.turn][base]||0;if(!count)throw Error(m.n+'手目：持ち駒に'+glyph[base]+'がありません');n.h[s.turn][base]=count-1;moving={p:base,side:s.turn}}
+else{let fi=(m.from.r-1)*9+(9-m.from.f);moving=n.b[fi];if(!moving)throw Error(m.n+'手目：移動元に駒がありません');if(moving.side!==s.turn)throw Error(m.n+'手目：手番と駒の持ち主が一致しません');n.b[fi]=null;let captured=n.b[idx];if(captured){let base=captured.p.replace(/^\+/,'' );if(base!=='K')n.h[s.turn][base]=(n.h[s.turn][base]||0)+1}}
+if(m.promote)moving.p='+'+moving.p.replace(/^\+/,'');else if(m.piece.startsWith('+'))moving.p=m.piece;
+n.b[idx]=moving;n.turn=-s.turn;return n}
+let states=[],moves=[],cursor=0;
+function loadKif(){try{let raw=document.getElementById('kif').value.trim();if(!raw)throw Error('棋譜を貼り付けてください');moves=parseMoves(raw);if(!moves.length)throw Error('対応できる指し手が見つかりません。将棋ウォーズのKIF形式を確認してください');let s=initial();states=[clone(s)];for(let m of moves){s=applyMove(s,m);states.push(s)}cursor=0;render();document.getElementById('msg').textContent=moves.length+'手を盤面に再現しました。';}catch(e){document.getElementById('msg').textContent='読み込みエラー：'+e.message;}}
+function render(){let s=states[cursor];if(!s)return;let board=document.getElementById('board');board.innerHTML='';for(let r=1;r<=9;r++)for(let f=9;f>=1;f--){let p=s.b[(r-1)*9+(9-f)],d=document.createElement('div');d.className='sq';if(p){let span=document.createElement('span');span.className='piece '+(p.side===-1?'gote':'');span.textContent=glyph[p.p]||p.p;d.appendChild(span)}board.appendChild(d)}
+document.getElementById('turnLabel').textContent=cursor===0?'開始局面':(cursor%2?'後手':'先手')+'の手の後';document.getElementById('plyLabel').textContent=cursor+'手目 / '+moves.length+'手';
+document.getElementById('moveText').textContent=cursor?moves[cursor-1].n+'手目：'+moves[cursor-1].raw:'開始局面';
+const handText=side=>{let h=s.h[side],parts=handOrder.filter(k=>h[k]>0).map(k=>glyph[k]+'×'+h[k]);return parts.join(' ')||'なし'};
+document.getElementById('senteHand').textContent='先手の持ち駒：'+handText(1);document.getElementById('goteHand').textContent='後手の持ち駒：'+handText(-1);
+let list=document.getElementById('moveList');list.innerHTML=moves.map((m,i)=>`<div class="move ${i===cursor-1?'current':''}" data-i="${i}">${m.n}. ${m.raw}</div>`).join('');let active=list.querySelector('.current');if(active)active.scrollIntoView({block:'nearest'});}
+document.getElementById('loadBtn').onclick=loadKif;document.getElementById('sampleBtn').onclick=()=>{document.getElementById('kif').value=SAMPLE;loadKif()};
+document.getElementById('firstBtn').onclick=()=>{if(states.length){cursor=0;render()}};document.getElementById('backBtn').onclick=()=>{if(cursor>0){cursor--;render()}};document.getElementById('nextBtn').onclick=()=>{if(cursor<moves.length){cursor++;render()}};document.getElementById('lastBtn').onclick=()=>{if(states.length){cursor=moves.length;render()}};
+document.getElementById('moveList').onclick=e=>{let x=e.target.closest('[data-i]');if(x){cursor=+x.dataset.i+1;render()}};
 </script></body></html>
