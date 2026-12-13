@@ -119,10 +119,11 @@ function initial(){let b=Array(81).fill(null);const put=(f,r,p,side)=>b[(r-1)*9+
 const back=['L','N','S','G','K','G','S','N','L'];for(let f=1;f<=9;f++){put(f,1,back[9-f],-1);put(f,3,'P',-1);put(f,7,'P',1);put(f,9,back[9-f],1)}
 put(8,2,'R',-1);put(2,2,'B',-1);put(8,8,'B',1);put(2,8,'R',1);return {b,h:{1:{},'-1':{}},turn:1}}
 function clone(s){return {b:s.b.map(x=>x?{...x}:null),h:{1:{...s.h[1]},'-1':{...s.h[-1]}},turn:s.turn}}
-function parseMoves(raw){let out=[];for(const line of raw.split(/\r?\n/)){let m=line.match(/^\s*(\d+)\s+(.+?)\s*(?:\(|$)/);if(!m)continue;let body=m[2].trim();if(/投了|中断|千日手|持将棋|詰み/.test(body))continue;
+function parseMoves(raw){let out=[];for(const line of raw.split(/\r?\n/)){let m=line.match(/^\s*(\d+)\s+(.+)$/);if(!m)continue;let body=m[2].trim().split(/\s+\(/)[0].trim();if(/投了|中断|千日手|持将棋|詰み/.test(body))continue;
 let dest=body.match(/([１２３４５６７８９1-9])([一二三四五六七八九])/);let pieceMatch=body.match(/(成香|成桂|成銀|成歩|と|杏|圭|全|馬|龍|竜|歩|香|桂|銀|金|角|飛|玉|王)/);if(!dest||!pieceMatch)continue;
 let f=kanjiFile[dest[1]],r=kanjiRank[dest[2]],piece=names[pieceMatch[1]];if(!piece)continue;
-let src=body.match(/\(([1-9])([1-9])\)/),drop=/打/.test(body),promote=/成/.test(body)&&!/^成/.test(pieceMatch[1]);let from=src?{f:+src[1],r:+src[2]}:null;
+let src=m[2].match(/\(([1-9])([1-9])\)/),drop=/打/.test(body),promote=/成/.test(body)&&!/^成/.test(pieceMatch[1]);let from=src?{f:+src[1],r:+src[2]}:null;
+if(!drop&&!from)throw Error(m[1]+'手目：移動元を読み取れません（'+body+'）');
 out.push({n:+m[1],f,r,piece,from,drop,promote,raw:body});
 }return out}
 function applyMove(s,m){let n=clone(s),idx=(m.r-1)*9+(9-m.f),moving;
